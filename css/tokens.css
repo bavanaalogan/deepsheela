@@ -1,0 +1,174 @@
+:root {
+  /* Core Scrapbook Palette */
+  --maroon: #6E1423;
+  --maroon-deep: #4A0E19;
+  --wine: #8B1E2D;
+  --cream: #F4EDE1;
+  --paper: #EDE3D2;
+  --ink: #2B1B1B;
+  --blush: #F6D6DC;
+  --rose: #E8A5B3;
+  --dusty-navy: #3A4570;
+  --teal: #6FAAA8;
+  --gold-foil: #C9A45C;
+  --sage: #6F7A79;
+  --sage-soft: #7E8A88;
+
+  /* Shadows & Elevation */
+  --shadow-paper: 0 12px 28px rgba(43, 27, 27, 0.16), 0 3px 8px rgba(43, 27, 27, 0.1);
+  --shadow-deep: 0 22px 48px rgba(24, 12, 16, 0.34), 0 6px 14px rgba(24, 12, 16, 0.2);
+  --shadow-book: 0 28px 60px rgba(15, 20, 42, 0.55), 0 8px 20px rgba(15, 20, 42, 0.35);
+
+  /* Layout */
+  --container-max: 1200px;
+  --safe-pad-x: 16px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Heart cursor for desktop fine pointers */
+  --heart-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath fill='%238B1E2D' stroke='%23F4EDE1' stroke-width='1.5' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 11 11, pointer;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: rgba(232, 165, 179, 0.25);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--blush);
+  color: var(--ink);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--safe-pad-x);
+  padding-right: var(--safe-pad-x);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --safe-pad-x: 32px;
+  }
+}
+
+/* Typography Helpers */
+.font-script {
+  font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+  font-weight: 400;
+}
+
+.font-signature {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+}
+
+.font-caveat {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+}
+
+.font-cormorant-italic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Interactive & Accessibility Standards */
+button, a, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+@media (pointer: fine) {
+  button, a, [role="button"], .tappable {
+    cursor: var(--heart-cursor);
+  }
+}
+
+/* Scrapbook Pill Buttons */
+.btn-scrapbook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+  box-shadow: 0 8px 20px rgba(74, 14, 25, 0.18);
+}
+
+.btn-scrapbook:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.btn-scrapbook:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-maroon {
+  background-color: var(--maroon);
+  color: var(--cream);
+  border-color: rgba(201, 164, 92, 0.45);
+}
+
+.btn-maroon:hover {
+  background-color: var(--wine);
+}
+
+.btn-cream {
+  background-color: var(--cream);
+  color: var(--maroon-deep);
+  border-color: rgba(110, 20, 35, 0.25);
+}
+
+.btn-cream:hover {
+  background-color: #fbf7ef;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+  .stagger-char {
+    transition-delay: 0ms !important;
+  }
+}

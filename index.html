@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6D6DC" />
+  <title>Happy Birthday Deepsheela ♡</title>
+
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Critical styles -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/textures.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+
+  <!-- Critical first-paint gate styles so there is zero flash of 00:00:00 -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: #F6D6DC;
+      color: #2B1B1B;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .js-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Global SVG Filters & Reusable Definitions (hidden, zero layout footprint) -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <!-- Fine paper grain filter -->
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0 0.12  0 0 0 0.065 0" in="noise" result="coloredNoise" />
+        <feComposite operator="in" in2="SourceGraphic" />
+      </filter>
+
+      <!-- Crumpled maroon paper relief filter -->
+      <filter id="crumpled-paper" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="5" seed="14" result="creases" />
+        <feDiffuseLighting in="creases" lighting-color="#fff4ec" surfaceScale="2.4" result="light">
+          <feDistantLight azimuth="48" elevation="58" />
+        </feDiffuseLighting>
+        <feBlend in="SourceGraphic" in2="light" mode="multiply" />
+      </filter>
+
+      <!-- Torn paper rough edge displacement -->
+      <filter id="torn-edge" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="3" seed="7" result="turb" />
+        <feDisplacementMap in="SourceGraphic" in2="turb" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Main Experience (always visible; countdown is an independent non-blocking feature) -->
+  <main id="main-experience" class="main-experience">
+    <!-- Slim hand-drawn progress heart on right edge -->
+    <aside id="progress-heart-rail" class="progress-heart-rail" aria-hidden="true"></aside>
+
+    <!-- Floating mini-vinyl (visible when no inline section vinyl is in view) -->
+    <div id="floating-vinyl-slot" class="floating-vinyl-slot" aria-label="Mini music player"></div>
+
+    <!-- Top Blush Wrapper: Independent Countdown + Hero share one seamless watercolor canvas -->
+    <div class="blush-opening-wrap watercolor-blush">
+      <div class="paper-grain-overlay" aria-hidden="true"></div>
+      <div class="speckles-layer parallax-layer" data-speed="0.25" aria-hidden="true"></div>
+
+      <!-- 3.1 INDEPENDENT COUNTDOWN WIDGET (non-blocking) -->
+      <section id="countdown-section" class="countdown-section" aria-label="Birthday countdown">
+        <div id="gate-hearts-layer" class="gate-hearts-layer" aria-hidden="true"></div>
+        <div id="gate-flash" class="gate-flash" aria-hidden="true"></div>
+
+        <div class="container gate-inner">
+          <p class="gate-kicker font-cormorant-italic">counting down to your exact birth minute…</p>
+
+          <!-- Active Countdown UI -->
+          <div id="gate-timer-wrap" class="gate-timer-wrap js-hidden" role="timer" aria-live="off">
+            <div id="gate-sr-announcer" class="sr-only" aria-live="polite"></div>
+
+            <div class="tickets-grid" id="tickets-grid">
+              <div class="ticket-card" data-unit="days" style="--tilt: -2deg;">
+                <span class="washi-strip washi-rose" aria-hidden="true"></span>
+                <div class="ticket-flip-box">
+                  <span class="ticket-num" id="cd-days">--</span>
+                </div>
+                <span class="ticket-label">days</span>
+              </div>
+
+              <div class="ticket-card" data-unit="hours" style="--tilt: 1.5deg;">
+                <span class="washi-strip washi-gold" aria-hidden="true"></span>
+                <div class="ticket-flip-box">
+                  <span class="ticket-num" id="cd-hours">--</span>
+                </div>
+                <span class="ticket-label">hours</span>
+              </div>
+
+              <div class="ticket-card" data-unit="minutes" style="--tilt: -1deg;">
+                <span class="washi-strip washi-teal" aria-hidden="true"></span>
+                <div class="ticket-flip-box">
+                  <span class="ticket-num" id="cd-minutes">--</span>
+                </div>
+                <span class="ticket-label">minutes</span>
+              </div>
+
+              <div class="ticket-card ticket-seconds" data-unit="seconds" style="--tilt: 2deg;">
+                <span class="washi-strip washi-maroon" aria-hidden="true"></span>
+                <div class="ticket-flip-box">
+                  <span class="ticket-num" id="cd-seconds">--</span>
+                </div>
+                <span class="ticket-label">seconds</span>
+              </div>
+            </div>
+
+            <p class="gate-date-script font-script">until 18.12.2026 &bull; 12:40 pm</p>
+            <p class="gate-note font-caveat">the exact minute you came into the world ♡</p>
+
+            <div class="gate-jump-row">
+              <a href="#hero" id="gate-explore-link" class="btn-scrapbook btn-cream gate-explore-btn">
+                open your scrapbook ↓
+              </a>
+              <button
+                id="gate-locked-gift-btn"
+                class="gate-locked-gift-btn"
+                type="button"
+                aria-label="Birthday countdown note"
+              >
+                <svg viewBox="0 0 64 52" width="44" height="36" aria-hidden="true">
+                  <rect x="4" y="10" width="56" height="38" rx="5" fill="#6E1423" stroke="#C9A45C" stroke-width="1.6" />
+                  <path d="M4 14 L32 33 L60 14" fill="none" stroke="#F4EDE1" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M4 46 L23 28 M60 46 L41 28" stroke="#8B1E2D" stroke-width="1.4" />
+                  <circle cx="32" cy="31" r="6.5" fill="#C9A45C" stroke="#4A0E19" stroke-width="1.2" />
+                  <path d="M32 28.5c-1-1.3-3-1-3 .7 0 1.4 3 3.2 3 3.2s3-1.8 3-3.2c0-1.7-2-2-3-.7z" fill="#6E1423" />
+                </svg>
+              </button>
+            </div>
+            <p id="gate-locked-toast" class="gate-locked-toast font-caveat" role="status" aria-live="polite"></p>
+          </div>
+
+          <!-- Zero-moment Celebration UI -->
+          <div id="gate-celebration" class="gate-celebration js-hidden" aria-live="polite">
+            <p class="celebration-count font-poppins" id="celebration-count">3</p>
+            <p class="celebration-script font-script">it's time! happy 22nd birthday ♡</p>
+          </div>
+
+          <!-- Post-target Celebratory Badge (shown if opened after 12:40 pm) -->
+          <div id="gate-open-wrap" class="gate-open-wrap js-hidden">
+            <span class="gate-arrived-badge">18.12.2026 &bull; 12:40 pm has arrived ✨</span>
+            <p class="gate-open-line font-script">it's officially your 22nd birthday, Deepsheela ♡</p>
+          </div>
+
+          <!-- No-JS fallback -->
+          <noscript>
+            <div class="gate-noscript">
+              <p class="font-script" style="font-size:2rem;color:#6E1423;">18 December 2026, 12:40 pm</p>
+              <p class="font-cormorant-italic">Scroll down to explore your birthday scrapbook.</p>
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- 3.2 HERO -->
+      <section id="hero" class="section-hero" aria-label="Happy Birthday Deepsheela">
+        <canvas id="hero-confetti-canvas" class="hero-confetti-canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero-inner">
+          <p class="hero-kicker font-caveat">it's your day,</p>
+
+          <h1 class="hero-title" aria-label="Happy Birthday Deepsheela">
+            <span class="hero-happy font-script" data-stagger-text="Happy">Happy</span>
+            <span class="hero-birthday font-poppins" data-stagger-text="Birthday">Birthday</span>
+          </h1>
+
+          <p class="hero-signature font-signature" data-stagger-text="Deepsheela">Deepsheela</p>
+
+          <button
+            type="button"
+            id="hero-date-sticker"
+            class="hero-date-sticker"
+            aria-label="Birthday badge 22, 18 December 2026. Tap for confetti"
+          >
+            <span class="sticker-pin" aria-hidden="true"></span>
+            <span class="sticker-text">22 &bull; 18.12.2026</span>
+          </button>
+
+          <div id="hero-vinyl-slot" class="hero-vinyl-slot"></div>
+
+          <a href="#booklet" class="scroll-hint" id="hero-scroll-hint" aria-label="Scroll to playlist booklet">
+            <span class="font-caveat">scroll</span>
+            <svg class="scroll-arrow-svg" viewBox="0 0 28 36" width="24" height="30" aria-hidden="true">
+              <path d="M14 3 C13 13, 15 22, 14 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M7 24 C10 27, 13 30, 14 32 C16 29, 19 26, 22 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
+
+      <!-- 3.3 THE BOOKLET ("our playlist") -->
+      <section id="booklet" class="section-booklet" aria-label="Our playlist scrapbook">
+        <div class="paper-grain-overlay paper-grain-dark" aria-hidden="true"></div>
+
+        <div class="booklet-pin-stage" id="booklet-pin-stage">
+          <div class="container booklet-layout">
+            <header class="booklet-header">
+              <h2 class="booklet-title font-poppins">Deepsheela's Story</h2>
+              <p class="booklet-subtitle font-cormorant-italic">
+                pov: you are the main character of this scrapbook ✨
+              </p>
+              <div class="booklet-meta-pill">
+                <svg class="eye-slash-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                  <path d="M3 3l18 18M10.58 10.58a2 2 0 002.83 2.83M9.88 5.09A9.77 9.77 0 0112 5c4.5 0 8.27 2.94 9.54 7a9.77 9.77 0 01-2.06 3.55M6.61 6.61A9.84 9.84 0 002.46 12c1.27 4.06 5.04 7 9.54 7 1.61 0 3.13-.38 4.48-1.05" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>5 pages</span>
+                <span class="dot-sep" aria-hidden="true">&middot;</span>
+                <span id="booklet-page-indicator">page 1 / 5</span>
+              </div>
+            </header>
+
+            <div class="booklet-stage-row">
+              <!-- 3D Book Container -->
+              <div class="book-outer" id="book-outer">
+                <div class="book-3d" id="book-3d" role="region" aria-label="Interactive playlist booklet">
+                  <div class="book-back-cover" aria-hidden="true"></div>
+                  <div class="book-spine" aria-hidden="true"></div>
+
+                  <!-- Left spread base (visible on desktop as pages turn) -->
+                  <div class="book-left-base" aria-hidden="true">
+                    <div class="book-verso-inner">
+                      <p class="font-cormorant-italic verso-quote">"every song sounds a little more like you."</p>
+                    </div>
+                  </div>
+
+                  <!-- Fanned stack of upcoming pages peeking out on the right -->
+                  <div class="book-fanned-edges" id="book-fanned-edges" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+
+                  <!-- Pages injected by Book.js -->
+                  <div class="book-pages-stack" id="book-pages-stack"></div>
+
+                  <!-- Tap edges & swipe target -->
+                  <button type="button" class="book-nav-edge book-nav-prev" id="book-prev-btn" aria-label="Previous page">
+                    <span class="edge-arrow" aria-hidden="true">‹</span>
+                  </button>
+                  <button type="button" class="book-nav-edge book-nav-next" id="book-next-btn" aria-label="Next page">
+                    <span class="edge-arrow" aria-hidden="true">›</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Booklet Vinyl Companion -->
+              <div class="booklet-vinyl-companion">
+                <div id="booklet-vinyl-slot" class="booklet-vinyl-slot"></div>
+              </div>
+            </div>
+
+            <!-- Dynamic caption & now playing chip beneath book -->
+            <div class="booklet-footer-info">
+              <div class="now-playing-chip" id="booklet-now-playing" aria-live="polite">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="booklet-track-label">caring is loving &bull; tap to play</span>
+              </div>
+              <p class="booklet-caption font-caveat" id="booklet-caption">
+                press play on our little soundtrack ♡
+              </p>
+              <div class="booklet-controls-bar">
+                <button type="button" class="book-pill-btn" id="book-btn-prev" aria-label="Previous booklet page">← prev</button>
+                <span class="book-swipe-hint font-caveat">scroll, swipe or tap edges</span>
+                <button type="button" class="book-pill-btn" id="book-btn-next" aria-label="Next booklet page">next →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Torn Cream Paper Edge Divider (Navy -> Crumpled Maroon) -->
+      <div class="torn-divider torn-divider-navy-to-maroon" aria-hidden="true">
+        <svg viewBox="0 0 1440 86" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,34 L1392,28 L1340,42 L1275,26 L1210,46 L1145,29 L1085,48 L1018,27 L946,45 L880,25 L812,44 L742,29 L678,49 L610,27 L542,46 L470,24 L402,43 L334,27 L268,47 L200,26 L132,42 L68,28 L0,40 Z" fill="#3A4570" />
+          <path d="M0,40 L68,28 L132,42 L200,26 L268,47 L334,27 L402,43 L470,24 L542,46 L610,27 L678,49 L742,29 L812,44 L880,25 L946,45 L1018,27 L1085,48 L1145,29 L1210,46 L1275,26 L1340,42 L1392,28 L1440,34 L1440,56 L1388,46 L1335,64 L1270,45 L1205,67 L1140,48 L1080,68 L1012,46 L942,65 L876,43 L808,63 L738,48 L674,69 L606,45 L538,66 L466,42 L398,62 L330,45 L264,67 L196,44 L128,62 L64,46 L0,60 Z" fill="#F4EDE1" />
+        </svg>
+      </div>
+
+      <!-- 3.4 THE COLLAGE ("little moments") -->
+      <section id="collage" class="section-collage crumpled-maroon" aria-label="Little moments scrapbook collage">
+        <div class="paper-grain-overlay paper-grain-dark" aria-hidden="true"></div>
+        <div id="collage-vinyl-slot" class="collage-vinyl-slot"></div>
+
+        <div class="container collage-container">
+          <header class="collage-header">
+            <h2 class="collage-title font-script">a few of my favourite moments</h2>
+            <p class="collage-subtitle font-cormorant-italic">double-tap any photo for a little love ♡</p>
+          </header>
+
+          <div class="collage-table" id="collage-table">
+            <!-- Collage items 6, 7, 8, and 9 mini-scene injected by Collage.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Torn Cream Edge Divider (Maroon -> Cream Paper) -->
+      <div class="torn-divider torn-divider-maroon-to-cream" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,28 L72,18 L148,36 L224,14 L298,38 L374,19 L448,40 L526,16 L602,37 L678,15 L756,39 L832,18 L908,36 L986,15 L1062,38 L1138,20 L1214,39 L1292,17 L1366,34 L1440,22 L1440,80 L0,80 Z" fill="#F4EDE1" />
+        </svg>
+      </div>
+
+      <!-- 3.5 THE ENVELOPE (interactive finale) -->
+      <section id="envelope-section" class="section-envelope cream-paper-bg" aria-label="A sealed birthday letter">
+        <div class="paper-grain-overlay" aria-hidden="true"></div>
+        <div class="envelope-pressed-flowers" aria-hidden="true"></div>
+        <div class="envelope-vignette" aria-hidden="true"></div>
+
+        <div class="container envelope-inner">
+          <h2 class="envelope-title font-script">one last thing…</h2>
+          <p class="envelope-subtitle font-cormorant-italic">tap the envelope</p>
+
+          <div id="envelope-stage" class="envelope-stage"></div>
+        </div>
+      </section>
+
+      <!-- Letter Overlay (mounted outside smooth scroll interference) -->
+      <div
+        id="letter-overlay"
+        class="letter-overlay js-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="letter-dialog-title"
+      >
+        <div class="letter-backdrop" id="letter-backdrop"></div>
+        <canvas id="letter-petals-canvas" class="letter-petals-canvas" aria-hidden="true"></canvas>
+
+        <div class="letter-scroll-container" id="letter-scroll-container">
+          <h3 id="letter-dialog-title" class="sr-only">Birthday letter for Deepsheela</h3>
+          <div class="letter-paper-frame" id="letter-paper-frame">
+            <img
+              id="letter-image"
+              class="letter-image"
+              src="./assets/img/10.png"
+              width="1080"
+              height="1920"
+              alt="Keep Smiling from your heart ! There are so many things I wish I could tell you, but no words could ever explain how much you mean to me. You have become the person I look forward to seeing the most. Your smile, your personality, and the way you make me happy just by being yourself. I'm so happy to have you in my life, and I can't stop thinking about you even on days without you ! I can't wait to make more beautiful memories, share more smiles, and enjoy every little moment together. Happy BBirthdy Thangooo ❤️ You deserve all the happiness in the world. I hope I will always be a reason for your smile ❤️"
+            />
+            <button
+              type="button"
+              id="letter-zoom-btn"
+              class="letter-zoom-btn"
+              aria-label="Toggle letter zoom"
+            >
+              🔍 tap to zoom
+            </button>
+          </div>
+
+          <p class="letter-signoff font-caveat">always rooting for your smile, today and every year ♡</p>
+
+          <div class="letter-actions">
+            <button type="button" id="letter-read-again" class="btn-scrapbook btn-cream">
+              read again ↺
+            </button>
+            <button type="button" id="letter-back-top" class="btn-scrapbook btn-maroon">
+              back to top ↑
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.6 FOOTER -->
+      <footer id="site-footer" class="site-footer">
+        <div class="container footer-inner">
+          <p class="footer-text">
+            made with love, for Deepsheela &bull; 18.12.2026
+            <button
+              type="button"
+              id="footer-heart-btn"
+              class="footer-heart-btn"
+              aria-label="Celebrate with confetti"
+              title="♡"
+            >
+              ♡
+            </button>
+          </p>
+        </div>
+      </footer>
+    </main>
+
+  <!-- Libraries (loaded defer so first paint is instant) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <!-- App entry point -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
