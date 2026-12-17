@@ -196,8 +196,24 @@ class AudioManager {
       await incomingDeck.play();
       this._stopVisualSimulation();
       this._crossfadeDecks(outgoingDeck, incomingDeck, 600);
-    } catch {
-      this.missingTracks.add(track.id);
+    } catch (err) {
+      // On iOS Safari, secondary <audio> decks may require a direct gesture; reuse unlocked outgoingDeck
+      if (err && err.name === 'NotAllowedError') {
+        try {
+          this.activeDeckIdx = 1 - incomingIdx;
+          outgoingDeck.src = track.src;
+          outgoingDeck.currentTime = 0;
+          outgoingDeck.muted = this.isMuted;
+          outgoingDeck.volume = 0.85;
+          await outgoingDeck.play();
+          this._stopVisualSimulation();
+          return;
+        } catch {
+          // Still blocked: fall through to visual spin without marking file missing
+        }
+      } else {
+        this.missingTracks.add(track.id);
+      }
       this._fadeOutDeck(outgoingDeck, 600);
       this._startVisualSimulation();
     }
